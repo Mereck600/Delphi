@@ -2,5 +2,6 @@
     "files.associations": {
         "string.h": "c",
         "stdint.h": "c"
-    }
+    },
+    "makefile.configureOnOpen": false
 }
