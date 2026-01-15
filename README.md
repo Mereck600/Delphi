@@ -29,3 +29,5 @@ Bootloader starts off as a floppy disk for ease of use, universal support across
 - Link LLM to OS to allow the LLM to make changes to the computer
 - Add a way to switch between Normal and AI mode
 - 
+# Link to milestone document:
+[Here is the document](https://docs.google.com/document/d/1CeYN01fNjsUeX4mi8UBWF8d0gh0gLLb_SnjgK8kwe7M/edit?tab=t.0)
