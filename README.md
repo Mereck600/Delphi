@@ -31,3 +31,7 @@ Bootloader starts off as a floppy disk for ease of use, universal support across
 - 
 # Link to milestone document:
 [Here is the document](https://docs.google.com/document/d/1CeYN01fNjsUeX4mi8UBWF8d0gh0gLLb_SnjgK8kwe7M/edit?tab=t.0)
+
+# Relevant Papers/Research:
+- [PerOs](https://arxiv.org/abs/2404.00057)
+- [AIos](https://github.com/agiresearch/AIOS)
