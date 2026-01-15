@@ -1,8 +1,8 @@
-### Mereck OS
+### Delphi OS
 
-This is a work in progress simple OS 
-# Tools
-- Linux OS
+This is a work-in-progress OS with local LLM integration
+# Tools used:
+- Linux OS 
 - Micro text editor
 - nasm assembler
 - QEMU 
@@ -22,3 +22,10 @@ run this together to simply run the below code
 
 # Explanation:
 Bootloader starts off as a floppy disk for ease of use, universal support across vms and FAT12 because its simple 
+
+# Next steps:
+- Create shell and user interface
+- Add locally hosted small LLM
+- Link LLM to OS to allow the LLM to make changes to the computer
+- Add a way to switch between Normal and AI mode
+- 
