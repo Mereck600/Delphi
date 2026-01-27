@@ -12,6 +12,11 @@ void puts(const char* str){
 }
 #define PRINTF_STATE_NORMAL 0
 #define PRINTF_STATE_LENGTH 1
+#define PRINTF_STATE_LENGTH_SHORT 2
+#define PRINTF_STATE_LENGTH_LONG 3
+#define PRINTF_STATE_SPEC 4
+
+
 
 #define PRINTF_LENGTH_DEFAULT 0
 #define PRINTF_LENGHT_SHORT_SHORT 1
@@ -23,6 +28,8 @@ void _cdecl printf(const char* fmt, ...){
     int* argp = (int*)&fmt;
     int state = PRINTF_STATE_NORMAL;
     int length = PRINTF_LENGTH_DEFAULT;
+    int radix = 10;
+    bool sign = false;
 
     argp++;
     while(*fmt){
@@ -46,15 +53,80 @@ void _cdecl printf(const char* fmt, ...){
                 {
                     case 'h':
                     /* code */
-
+                        length = PRINTF_LENGTH_SHORT;
+                        state = PRINTF_STATE_LENGTH_SHORT;
                         break;
                     case 'l':
+                        length = PRINTF_LENGTH_LONG;
+                        state = PRINTF_STATE_LENGTH_SHORT;
                         break;
+                    default: goto PRINTF_STATE_SPEC_;
                 
-                    default:
-                        break;
                 }
                 break;
+            case PRINTF_STATE_LENGTH_SHORT:
+                if (*fmt == 'h'){
+                    length = PRINTF_LENGTH_SHORT;
+                    state = PRINTF_STATE_SPEC;
+                    
+                }
+                else goto PRINTF_STATE_SPEC_;
+                break;
+            
+
+            case PRINTF_STATE_LENGTH_LONG:
+                if (*fmt == 'l'){
+                    length = PRINTF_LENGTH_LONG_LONG;
+                    state = PRINTF_STATE_SPEC;
+                    
+                }
+                else goto PRINTF_STATE_SPEC_;
+                break;
+
+            case PRINTF_STATE_SPEC:
+            PRINTF_STATE_SPEC_:
+                switch(*fmt){
+                    case 'c':  
+                        putc((char)*argp); /* Means we have a character here */
+                        argp++;
+                        break;
+                    case 's': /* We have a string */
+                        puts(*(char**)argp);
+                        argp++;
+                        break;
+
+                    case: '%':
+                        putc('%');
+                        break;
+                    case 'd':
+
+                    case 'i':
+                        radix = 10; sign =true;
+                        argp = printf_number(argp, length, sign, radix);/* format and print nums ret inc val signed*/
+                        break;
+                    case 'u':
+                        radix = 10; sign =false;
+                        argp = printf_number(argp, length, sign, radix);/* format and print nums ret inc val unsigned*/
+                        break;
+
+                    case 'X':
+                    case 'x':
+                    case 'p': 
+                        radix =16; 
+                        sign =false;
+                        argp = printf_number(argp, length, sign, radix);/* format and print nums ret inc val unsigned*/
+                        break;
+
+                    case 'o':
+                        radix = 8;
+                        sign = false;
+                        argp =  printf_number(argp, length, sign, radix);
+                        break;
+
+                    //ignore invalid spec
+                    default: break;
+                    }
+                
         }
         
 
